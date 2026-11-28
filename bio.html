@@ -14,6 +14,36 @@
   <style>
     /* Biography page only */
 
+    .bio-nav {
+      position: absolute;
+      top: 20px;
+      right: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .bio-nav a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      min-width: 44px;
+    }
+
+    .bio-nav a[aria-current="page"] {
+      text-decoration: underline;
+      text-underline-offset: 5px;
+    }
+
+    .bio-nav a:focus-visible {
+      outline: 2px solid var(--text);
+      outline-offset: 4px;
+    }
+
     .bio-layout {
       position: relative;
       display: grid;
@@ -29,6 +59,7 @@
 
     .bio-heading {
       position: relative;
+      min-width: 0;
     }
 
     .bio-heading h1 {
@@ -42,7 +73,7 @@
       margin-bottom: 16px;
     }
 
-    /* Minimalist geometric composition */
+    /* Geometric artwork */
 
     .bio-art {
       width: 100%;
@@ -56,7 +87,6 @@
       display: block;
       width: 100%;
       height: auto;
-      overflow: visible;
     }
 
     .bio-art path {
@@ -66,7 +96,14 @@
       vector-effect: non-scaling-stroke;
     }
 
+    .bio-art .art-mobile {
+      display: none;
+    }
+
+    /* Biography text */
+
     .bio-copy {
+      min-width: 0;
       max-width: 640px;
       padding-top: 4px;
       padding-left: clamp(24px, 3vw, 40px);
@@ -90,48 +127,96 @@
       padding-top: 48px;
     }
 
+    /* Tablet layout */
+
     @media (max-width: 980px) {
       .bio-layout {
         grid-template-columns: 1fr;
         max-width: 760px;
-        gap: 36px;
-        padding-top: 120px;
+        gap: 28px;
+        padding-top: 110px;
+        padding-left: 40px;
+        padding-right: 40px;
       }
 
       .bio-art {
+        max-width: 100%;
+        margin-top: 32px;
+      }
+
+      .bio-art .art-desktop {
         display: none;
+      }
+
+      .bio-art .art-mobile {
+        display: block;
+        max-height: 120px;
       }
 
       .bio-copy {
         max-width: none;
         padding-left: 0;
-        padding-top: 28px;
+        padding-top: 0;
         border-left: none;
-        border-top: 1px solid var(--line);
       }
     }
 
+    /* Mobile phone layout */
+
     @media (max-width: 640px) {
+      .bio-nav {
+        top: 12px;
+        right: 8px;
+        gap: 16px;
+        font-size: 0.88rem;
+      }
+
       .bio-layout {
-        padding-top: 96px;
+        padding-top: 76px;
         padding-left: 22px;
         padding-right: 12px;
         padding-bottom: 24px;
-        gap: 28px;
+        gap: 22px;
       }
 
       .bio-heading h1 {
-        font-size: 2.5rem;
+        font-size: clamp(2.1rem, 9vw, 2.8rem);
+        line-height: 1.08;
+        letter-spacing: -0.045em;
+      }
+
+      .bio-heading .role {
+        margin-bottom: 12px;
+        font-size: 0.72rem;
+      }
+
+      .bio-art {
+        margin-top: 24px;
+        max-width: 100%;
+      }
+
+      .bio-art .art-mobile {
+        max-height: 100px;
       }
 
       .bio-copy p {
         font-size: 1rem;
         line-height: 1.75;
         margin-bottom: 24px;
+        overflow-wrap: break-word;
       }
 
       .bio-page .footer-contact {
-        padding-top: 32px;
+        padding-top: 24px;
+      }
+
+      .bio-page .contact a {
+        font-size: 0.9rem;
+        overflow-wrap: anywhere;
+      }
+
+      .bio-page .site-footer {
+        padding-top: 36px;
       }
     }
   </style>
@@ -145,9 +230,9 @@
       <span></span>
     </div>
 
-    <nav aria-label="Main navigation" style="position: absolute; top: 32px; right: 0; z-index: 2; display: flex; gap: 24px; font-size: 0.9rem; font-weight: 600;">
+    <nav class="bio-nav" aria-label="Main navigation">
       <a href="index.html">Home</a>
-      <a href="bio.html" aria-current="page" style="text-decoration: underline; text-underline-offset: 5px;">Bio</a>
+      <a href="bio.html" aria-current="page">Bio</a>
     </nav>
 
     <section class="bio-layout" aria-labelledby="bio-title">
@@ -158,7 +243,14 @@
         <h1 id="bio-title">Biography</h1>
 
         <div class="bio-art" aria-hidden="true">
-          <svg viewBox="0 0 240 440" xmlns="http://www.w3.org/2000/svg" focusable="false">
+
+          <!-- Vertical desktop composition -->
+
+          <svg
+            class="art-desktop"
+            viewBox="0 0 240 440"
+            xmlns="http://www.w3.org/2000/svg"
+            focusable="false">
 
             <path d="M20 0 V400"/>
             <path d="M0 45 H220"/>
@@ -171,6 +263,26 @@
             <path d="M110 365 H240"/>
 
           </svg>
+
+          <!-- Horizontal mobile composition -->
+
+          <svg
+            class="art-mobile"
+            viewBox="0 0 300 85"
+            xmlns="http://www.w3.org/2000/svg"
+            focusable="false">
+
+            <path d="M0 15 H235"/>
+            <path d="M40 0 V65"/>
+            <path d="M40 35 H280"/>
+            <path d="M105 15 V85"/>
+            <path d="M0 65 H190"/>
+            <path d="M190 35 V85"/>
+            <path d="M105 80 H300"/>
+            <path d="M260 0 V80"/>
+
+          </svg>
+
         </div>
 
       </div>
@@ -178,11 +290,11 @@
       <div class="bio-copy">
 
         <p>
-          I studied music at the University of Manitoba, where I completed a Bachelor of Jazz Studies, training in jazz guitar performance with Larry Roy and twentieth-century composition with David Byrne.
+          I studied music at the University of Manitoba, where I completed a Bachelor of Jazz Studies, training in jazz guitar performance with Larry Roy and twentieth-century composition with David Byrne. During my undergraduate studies, I was the recipient of several music scholarships and awards.
         </p>
 
         <p>
-          I later completed a Graduate Certificate in Music Composition at Humber College, studying with media composer Ari Posner and pianist Nancy Walker. Soon after, I completed the Screen Composers Guild of Canada mentorship program under Virginia Kilbertus, further developing my approach to screen composition and music for image.
+          I later completed a Graduate Certificate in Music Composition at Humber College, studying with media composer Ari Posner and pianist Nancy Walker. In 2022, I completed the Screen Composers Guild of Canada mentorship program under Virginia Kilbertus, further developing my approach to screen composition and music for image.
         </p>
 
         <p>
@@ -194,7 +306,7 @@
         </p>
 
         <p>
-          Recently, I have been active in Ottawa's Irish traditional music scene as a guitarist and accompanist. I have studied traditional guitar accompaniment with folk musicians Ian Clark and Eric McDonald. In 2026, I received funding through the Ottawa Youth in Culture Program to further develop my practice in Irish traditional guitar accompaniment at the International Celtic Colours Festival in Cape Breton.
+          Since 2022, I have been active in Ottawa's Irish traditional music scene as a guitarist and accompanist. I have studied traditional guitar accompaniment with folk musicians Ian Clark and Eric McDonald. In 2026, I received funding through the Ottawa Youth in Culture Program to further develop my practice in Irish traditional guitar accompaniment.
         </p>
 
         <p>
