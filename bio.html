@@ -42,6 +42,30 @@
       margin-bottom: 16px;
     }
 
+    /* Minimalist geometric composition */
+
+    .bio-art {
+      width: 100%;
+      max-width: 380px;
+      margin-top: 64px;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .bio-art svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .bio-art path {
+      fill: none;
+      stroke: var(--line);
+      stroke-width: 1;
+      vector-effect: non-scaling-stroke;
+    }
+
     .bio-copy {
       max-width: 640px;
       padding-top: 4px;
@@ -72,6 +96,10 @@
         max-width: 760px;
         gap: 36px;
         padding-top: 120px;
+      }
+
+      .bio-art {
+        display: none;
       }
 
       .bio-copy {
@@ -125,22 +153,40 @@
     <section class="bio-layout" aria-labelledby="bio-title">
 
       <div class="bio-heading">
+
         <p class="role">Artur Kivilaht</p>
         <h1 id="bio-title">Biography</h1>
+
+        <div class="bio-art" aria-hidden="true">
+          <svg viewBox="0 0 240 440" xmlns="http://www.w3.org/2000/svg" focusable="false">
+
+            <path d="M20 0 V400"/>
+            <path d="M0 45 H220"/>
+            <path d="M65 45 V310"/>
+            <path d="M20 135 H185"/>
+            <path d="M110 135 V365"/>
+            <path d="M65 225 H220"/>
+            <path d="M155 225 V440"/>
+            <path d="M0 310 H155"/>
+            <path d="M110 365 H240"/>
+
+          </svg>
+        </div>
+
       </div>
 
       <div class="bio-copy">
 
         <p>
-          I studied music at the University of Manitoba, where I completed a Bachelor of Jazz Studies, training in jazz guitar performance with Larry Roy and twentieth-century composition with David Byrne.
+          I studied music at the University of Manitoba, where I completed a Bachelor of Jazz Studies, training in jazz guitar performance with Larry Roy and twentieth-century composition with David Byrne. During my undergraduate studies, I was the recipient of several music scholarships and awards.
         </p>
 
         <p>
-          I later completed a Graduate Certificate in Music Composition at Humber College, studying with media composer Ari Posner and pianist Nancy Walker. Soon after, I completed the Screen Composers Guild of Canada mentorship program under Virginia Kilbertus, further developing my approach to screen composition and music production.
+          I later completed a Graduate Certificate in Music Composition at Humber College, studying with media composer Ari Posner and pianist Nancy Walker. In 2022, I completed the Screen Composers Guild of Canada mentorship program under Virginia Kilbertus, further developing my approach to screen composition and music for image.
         </p>
 
         <p>
-          My professional performance experience includes touring with the Broadway production of <em>Chicago</em> as a musician and performing as a house-band guitarist aboard the Royal Princess and Sky Princess, travelling throughout North America, Central America and the Caribbean.
+          My professional performance experience includes touring with the Broadway production of <em>Chicago</em> as a banjo and mandolin player and performing as a house-band guitarist aboard the Royal Princess and Sky Princess, travelling throughout North America, Central America and the Caribbean.
         </p>
 
         <p>
@@ -148,7 +194,7 @@
         </p>
 
         <p>
-          Recently, I have been active in Ottawa's Irish traditional music scene as a guitarist and accompanist. I have studied traditional guitar accompaniment with folk musicians Ian Clark and Eric McDonald. In 2026, I received funding through the Ottawa Youth in Culture Program to further develop my practice in Irish traditional guitar accompaniment at the International Celtic Colours festival in Cape Breton.
+          Since 2022, I have been active in Ottawa's Irish traditional music scene as a guitarist and accompanist. I have studied traditional guitar accompaniment with folk musicians Ian Clark and Eric McDonald. In 2026, I received funding through the Ottawa Youth in Culture Program to further develop my practice in Irish traditional guitar accompaniment.
         </p>
 
         <p>
