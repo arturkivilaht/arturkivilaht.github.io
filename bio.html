@@ -1,8 +1,11 @@
+
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+
   <title>Biography | Artur Kivilaht</title>
   <meta name="description" content="Biography of Artur Kivilaht, composer and guitarist.">
 
@@ -12,6 +15,12 @@
   <link rel="stylesheet" href="style.css">
 
   <style>
+    /* Preserve the original light design */
+
+    :root {
+      color-scheme: only light;
+    }
+
     /* Biography page only */
 
     .bio-nav {
@@ -157,7 +166,7 @@
         max-width: none;
         padding-left: 0;
         padding-top: 0;
-        border-left: none;
+        border-left: none !important;
       }
     }
 
@@ -165,10 +174,22 @@
 
     @media (max-width: 640px) {
 
-      /* Remove the original vertical decorative line */
+      /* Remove the vertical decorative line */
 
       .bio-page .page-lines span:first-child {
-        display: none;
+        display: none !important;
+        visibility: hidden !important;
+        background: transparent !important;
+        width: 0 !important;
+      }
+
+      /* Remove any borders beside the biography text */
+
+      .bio-page .bio-copy,
+      .bio-page .bio-copy p {
+        border-left: 0 !important;
+        border-right: 0 !important;
+        box-shadow: none !important;
       }
 
       .bio-nav {
@@ -297,7 +318,7 @@
       <div class="bio-copy">
 
         <p>
-          I studied music at the University of Manitoba, where I completed a Bachelor of Jazz Studies, training in jazz guitar performance with Larry Roy and twentieth-century composition with David Byrne.
+          I studied music at the University of Manitoba, where I completed a Bachelor of Jazz Studies, training in jazz guitar performance with Larry Roy and twentieth-century composition with David Byrne. 
         </p>
 
         <p>
@@ -313,7 +334,7 @@
         </p>
 
         <p>
-          Recently, I have been active in Ottawa's Irish traditional music scene as a guitarist and accompanist. I have studied traditional guitar accompaniment with folk musicians Ian Clark and Eric McDonald. In 2026, I received funding through the Ottawa Youth in Culture Program to further develop my practice in Irish traditional guitar accompaniment at the International Celtic Colours Festival in Cape Breton.
+          Recently, I have been active in Ottawa's Irish traditional music scene as a guitarist and accompanist. I have studied traditional guitar accompaniment with folk musicians Ian Clark and Eric McDonald. In 2026, I received funding through the Ottawa Youth in Culture Program to further develop my practice in Irish traditional guitar accompaniment at the International Celtic Colours festival in Cape Breton.
         </p>
 
         <p>
