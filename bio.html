@@ -5,13 +5,113 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Biography | Artur Kivilaht</title>
   <meta name="description" content="Biography of Artur Kivilaht, composer and guitarist.">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* Biography page only */
+
+    .bio-layout {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: clamp(32px, 6vw, 88px);
+      align-items: start;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: clamp(120px, 18vh, 200px) 0 48px;
+      padding-left: clamp(28px, 8vw, 116px);
+      padding-right: clamp(16px, 4vw, 56px);
+    }
+
+    .bio-heading {
+      position: relative;
+    }
+
+    .bio-heading h1 {
+      font-size: clamp(2.5rem, 4.5vw, 4rem);
+      line-height: 1.05;
+      letter-spacing: -0.05em;
+      max-width: none;
+    }
+
+    .bio-heading .role {
+      margin-bottom: 16px;
+    }
+
+    .bio-copy {
+      max-width: 640px;
+      padding-top: 4px;
+      padding-left: clamp(24px, 3vw, 40px);
+      border-left: 1px solid var(--line);
+    }
+
+    .bio-copy p {
+      margin: 0 0 32px;
+      font-size: 1.05rem;
+      line-height: 1.8;
+      letter-spacing: -0.01em;
+      font-weight: 400;
+      color: rgba(17, 17, 17, 0.82);
+    }
+
+    .bio-copy p:last-child {
+      margin-bottom: 0;
+    }
+
+    .bio-page .footer-contact {
+      padding-top: 48px;
+    }
+
+    @media (max-width: 980px) {
+      .bio-layout {
+        grid-template-columns: 1fr;
+        max-width: 760px;
+        gap: 36px;
+        padding-top: 120px;
+      }
+
+      .bio-copy {
+        max-width: none;
+        padding-left: 0;
+        padding-top: 28px;
+        border-left: none;
+        border-top: 1px solid var(--line);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .bio-layout {
+        padding-top: 96px;
+        padding-left: 22px;
+        padding-right: 12px;
+        padding-bottom: 24px;
+        gap: 28px;
+      }
+
+      .bio-heading h1 {
+        font-size: 2.5rem;
+      }
+
+      .bio-copy p {
+        font-size: 1rem;
+        line-height: 1.75;
+        margin-bottom: 24px;
+      }
+
+      .bio-page .footer-contact {
+        padding-top: 32px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-  <main class="page">
+  <main class="page bio-page">
+
     <div class="page-lines" aria-hidden="true">
       <span></span>
       <span></span>
@@ -22,32 +122,14 @@
       <a href="bio.html" aria-current="page" style="text-decoration: underline; text-underline-offset: 5px;">Bio</a>
     </nav>
 
-    <section class="hero">
-      <div class="hero-text">
-        <p class="role">Composer | Guitarist</p>
-        <h1>Biography</h1>
+    <section class="bio-layout" aria-labelledby="bio-title">
+
+      <div class="bio-heading">
+        <p class="role">Artur Kivilaht</p>
+        <h1 id="bio-title">Biography</h1>
       </div>
 
-      <figure class="hero-image">
-        <img src="portrait.jpg" alt="Portrait of Artur Kivilaht" decoding="async" fetchpriority="high">
-      </figure>
-    </section>
-
-    <section class="content">
-      <div class="intro">
-        <p>
-          My approach to composition is inspired by a lifelong relationship with the guitar.
-        </p>
-
-        <p style="margin-top: 24px;">
-          My diverse musical experience composing and playing in a variety of settings continues to inform the way I write and produce music.
-        </p>
-      </div>
-
-      <div class="body-copy">
-        <p>
-          This site is a home for an ongoing body of work that brings my musical background together with film scoring and contemporary composition. It documents work I have developed for projects. My compositions are built almost completely from guitar processing and effects.
-        </p>
+      <div class="bio-copy">
 
         <p>
           Most recently, I scored a short film for Ottawa's DIGI 60 film festival, to be released on December 19th, 2026.
@@ -60,7 +142,9 @@
         <p>
           My performance highlights include touring with the Broadway production of <em>Chicago</em> and performing as a guitarist with Princess Cruises throughout the Americas. Additionally, I had the opportunity to play with renowned jazz musicians, such as Jon Gordon and Stefan Bauer, during my time studying music in university.
         </p>
+
       </div>
+
     </section>
 
     <section class="footer-contact">
@@ -72,6 +156,7 @@
     <footer class="site-footer">
       <p>© 2026 Artur Kivilaht. All rights reserved.</p>
     </footer>
+
   </main>
 </body>
 </html>
