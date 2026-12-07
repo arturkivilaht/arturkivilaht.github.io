@@ -9,7 +9,72 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* Social media icons */
+
+    .social-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .contact .social-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: none;
+      color: var(--text);
+      opacity: 0.75;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .contact .social-links a:hover {
+      opacity: 1;
+      transform: translateY(-3px);
+    }
+
+    .social-links svg {
+      display: block;
+      width: 24px;
+      height: 24px;
+      fill: currentColor;
+    }
+
+    .social-links .soundcloud-icon {
+      width: 30px;
+    }
+
+    .social-links a:focus-visible {
+      outline: 2px solid var(--text);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    @media (max-width: 640px) {
+      .social-links {
+        gap: 16px;
+        margin-top: 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .contact .social-links a {
+        transition: none;
+      }
+
+      .contact .social-links a:hover {
+        transform: none;
+      }
+    }
+  </style>
 </head>
+
 <body>
   <main class="page">
 
@@ -84,7 +149,65 @@
 
     <section class="footer-contact">
       <div class="contact">
+
         <a href="mailto:arturkivilaht@proton.me">arturkivilaht@proton.me</a>
+
+        <!-- Social media icons -->
+
+        <div class="social-links" role="group" aria-label="Social media">
+
+          <!-- SoundCloud -->
+
+          <a
+            href="https://soundcloud.com/artur-kivilaht"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="SoundCloud"
+            title="SoundCloud">
+
+            <svg
+              class="soundcloud-icon"
+              viewBox="0 0 32 24"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+              focusable="false">
+
+              <rect x="0" y="12" width="1.4" height="6" rx="0.7"/>
+              <rect x="2.3" y="9" width="1.4" height="11" rx="0.7"/>
+              <rect x="4.6" y="10" width="1.4" height="10" rx="0.7"/>
+              <rect x="6.9" y="7" width="1.4" height="13" rx="0.7"/>
+              <rect x="9.2" y="5" width="1.4" height="15" rx="0.7"/>
+              <rect x="11.5" y="3" width="1.4" height="17" rx="0.7"/>
+
+              <path d="M14 4.5C16 2.5 19 2 21.5 3.5C24 5 25 7 25.5 9.5C29 9 32 11.5 32 14.8C32 17.8 29.7 20 26.5 20H14Z"/>
+
+            </svg>
+
+          </a>
+
+          <!-- YouTube -->
+
+          <a
+            href="https://www.youtube.com/@ArturKivilaht"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="YouTube"
+            title="YouTube">
+
+            <svg
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+              focusable="false">
+
+              <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4L15.8 12Z"/>
+
+            </svg>
+
+          </a>
+
+        </div>
+
       </div>
     </section>
 
