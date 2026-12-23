@@ -10,7 +10,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 
   <style>
@@ -170,6 +170,7 @@
 
     .social-links {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: center;
       gap: 18px;
@@ -203,6 +204,10 @@
 
     .social-links .soundcloud-icon {
       width: 30px;
+    }
+
+    .social-links .imdb-icon {
+      width: 36px;
     }
 
     .social-links a:focus-visible {
@@ -340,7 +345,7 @@
       }
 
       .social-links {
-        gap: 16px;
+        gap: clamp(4px, calc(15vw - 44px), 16px);
         margin-top: 14px;
       }
 
@@ -424,7 +429,7 @@
         </p>
 
         <p>
-          My composition credits include music for digital artworks supported by the Canada Council for the Arts and the Manitoba Arts Council, as well as an original score for a short film created for the Digi60 Filmmakers’ Festival.
+          My composition credits include music for digital artworks supported by the Canada Council for the Arts and the Manitoba Arts Council, as well as the original score for <em>CAKE</em>, a short film that premiered at Ottawa’s Digi60 Filmmakers’ Festival on December 19, 2026.
         </p>
 
         <p>
@@ -450,7 +455,30 @@
 
         <!-- Social media icons -->
 
-        <div class="social-links" role="group" aria-label="Social media">
+        <div class="social-links" role="group" aria-label="Music, film credits and social media">
+
+          <!-- Spotify -->
+
+          <a
+            href="https://open.spotify.com/artist/7awNWwSstik5aVFH482gP5"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Spotify"
+            title="Spotify">
+
+            <svg
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+              focusable="false">
+
+              <path
+                fill-rule="evenodd"
+                d="M12 0a12 12 0 1 0 0 24 12 12 0 1 0 0-24ZM4.5 7.1C9 5.7 15.8 6 20 8.5a1.1 1.1 0 0 1-1.12 1.9C15.2 8.2 9.1 7.9 5.16 9.2a1.1 1.1 0 0 1-.66-2.1ZM5.5 11c4.4-1.3 9.5-.7 13 1.4a.93.93 0 0 1-.96 1.6c-3.1-1.9-7.7-2.4-11.5-1.2A.94.94 0 0 1 5.5 11Zm.9 3.8c3.9-1 7.6-.7 10.7 1.2a.76.76 0 0 1-.8 1.3c-2.7-1.7-6.1-2-9.5-1a.78.78 0 0 1-.4-1.5Z"/>
+
+            </svg>
+
+          </a>
 
           <!-- SoundCloud -->
 
@@ -496,7 +524,39 @@
               aria-hidden="true"
               focusable="false">
 
-              <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4L15.8 12Z"/>
+              <path
+                fill-rule="evenodd"
+                d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4L15.8 12Z"/>
+
+            </svg>
+
+          </a>
+
+          <!-- IMDb -->
+
+          <a
+            href="https://www.imdb.com/name/nm19226520/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="IMDb"
+            title="IMDb">
+
+            <svg
+              class="imdb-icon"
+              viewBox="0 0 40 24"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+              focusable="false">
+
+              <path
+                fill-rule="evenodd"
+                d="M3 1H37Q40 1 40 4V20Q40 23 37 23H3Q0 23 0 20V4Q0 1 3 1Z
+                M4 5H7.6V19H4Z
+                M9 5H13.6L14.6 12L15.6 5H20V19H17V10L15.8 19H13.4L12 10V19H9Z
+                M21.4 5H25Q29 5 29 8.6V15.4Q29 19 25 19H21.4Z
+                M24.6 7.5V16.5Q25.9 16.5 25.9 15V9Q25.9 7.5 24.6 7.5Z
+                M30.2 5H33.3V9Q37 6.8 37 11V16.6Q37 20.5 33.3 18.3V19H30.2Z
+                M33.2 11.5V16Q33.2 17.6 34.4 16V11.5Q33.8 10.1 33.2 11.5Z"/>
 
             </svg>
 
